@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1480">
+<title>LA·Прогноз — MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F4F6FB;--card:#fff;--line:#E3E8F2;--grid:#EDF0F6;--ink:#0E1630;--ink2:#4A5470;--ink3:#8A93A8;--pri:#4361EE;--priL:#EEF1FE;--nav:#0E1630;--nav2:#1B2547;--navT:#AEB8D3;
+--red:#D93D42;--redT:#B42318;--redL:#FDECEC;--amb:#E3A008;--ambT:#8A5A00;--ambL:#FEF3DF;--grn:#1F9D63;--grnT:#136C43;--grnL:#E5F5EC;--teal:#0EA5A4;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,system-ui,sans-serif;color:var(--ink);background:#D9DEEA;padding:40px 20px;font-size:14px;line-height:1.4}
+.page-title{max-width:1440px;margin:0 auto 24px;font-family:Unbounded;font-size:22px}
+.page-sub{max-width:1440px;margin:-14px auto 28px;color:var(--ink2)}
+.screen{width:1440px;height:1024px;margin:0 auto 60px;background:var(--bg);display:flex;overflow:hidden;border-radius:4px;box-shadow:0 10px 40px rgba(14,22,48,.15)}
+.screen-label{max-width:1440px;margin:0 auto 10px;font-weight:600;color:var(--ink2)}
+/* sidebar */
+.side{width:248px;flex:none;background:var(--nav);padding:28px 16px 24px;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;gap:10px;align-items:center;padding:0 8px;margin-bottom:24px}
+.mark{width:36px;height:36px;border-radius:10px;background:var(--pri);color:#fff;font:600 13px Unbounded;display:grid;place-items:center}
+.logo b{display:block;color:#fff;font:600 16px Unbounded}.logo small{color:var(--navT);font-size:11px}
+.sec{font-size:11px;font-weight:600;color:#6E7A9A;padding:0 4px}
+.nav{display:flex;align-items:center;gap:12px;height:44px;padding:0 12px;border-radius:10px;color:var(--navT);font-weight:500;text-decoration:none}
+.nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nav.on{background:var(--pri);color:#fff;font-weight:600}
+.spacer{flex:1}
+.sem{background:var(--nav2);border-radius:12px;padding:14px;color:#fff}.sem b{font-size:13px;display:block}.sem span{color:var(--navT);font-size:12px}
+.bar{height:6px;border-radius:3px;background:#2C3866;margin-top:8px}.bar i{display:block;height:6px;width:53%;border-radius:3px;background:var(--teal)}
+.user{display:flex;gap:10px;align-items:center;padding:4px 8px;margin-top:10px}.ava{width:36px;height:36px;border-radius:50%;background:#2C3866;color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.user b{color:#fff;font-size:13px;display:block}.user span{color:var(--navT);font-size:11px}
+/* content */
+.main{flex:1;padding:28px 32px;display:flex;flex-direction:column;gap:20px;min-width:0}
+.top{display:flex;align-items:center;gap:12px}.top .t{flex:1}
+h1{font-size:28px;line-height:36px;font-weight:600}.sub{color:var(--ink2)}
+.crumbs{font-size:13px;color:var(--ink3);margin-bottom:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;border-radius:10px;font-weight:600;border:1px solid var(--line);background:#fff;color:var(--ink);white-space:nowrap;text-decoration:none;font-size:14px}
+.btn.p{background:var(--pri);border-color:var(--pri);color:#fff}.btn.sm{padding:6px 12px;font-size:13px}
+.row{display:flex;gap:16px}.grow{flex:1;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
+.card h3{font-size:16px;font-weight:600}.card .cs{font-size:12px;color:var(--ink3);margin-top:2px}
+.kpi{flex:1;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.kpi .l{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:500;color:var(--ink2)}.kpi .l i{width:8px;height:8px;border-radius:50%}
+.kpi .v{font-size:30px;line-height:38px;font-weight:600;margin-top:6px}.kpi .h{font-size:12px;color:var(--ink3);margin-top:4px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap}
+.badge:before{content:"";width:6px;height:6px;border-radius:50%}
+.b-h{background:var(--redL);color:var(--redT)}.b-h:before{background:var(--red)}
+.b-m{background:var(--ambL);color:var(--ambT)}.b-m:before{background:var(--amb)}
+.b-l{background:var(--grnL);color:var(--grnT)}.b-l:before{background:var(--grn)}
+.b-i{background:var(--priL);color:var(--pri)}.b-i:before{background:var(--pri)}
+table{width:100%;border-collapse:collapse}th{font-size:12px;font-weight:500;color:var(--ink3);text-align:left;padding:7px 6px;border-bottom:1px solid var(--grid)}
+td{padding:9px 6px;border-bottom:1px solid var(--grid);font-size:13px;vertical-align:middle}td.n{font-weight:600}
+tr.sel td{background:var(--priL)}
+.ink3{color:var(--ink3)}.small{font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid var(--line);background:#fff;border-radius:10px;color:var(--ink2);font-weight:500}
+.note{background:var(--priL);border-radius:12px;padding:12px 16px;color:var(--ink2);font-size:13px}
+.legend{display:flex;gap:18px;font-size:12px;color:var(--ink2);flex-wrap:wrap}.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{display:inline-block;width:14px;height:3px;border-radius:2px}
+.measure{display:flex;gap:10px;padding:8px 10px;border-radius:10px;border:1px solid var(--grid)}.measure.on{background:var(--priL);border-color:var(--priL)}
+.cb{width:18px;height:18px;flex:none;border-radius:5px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:700;margin-top:1px}.on .cb{background:var(--pri);border-color:var(--pri)}
+.measure b{font-size:13px;display:block}.measure span{font-size:12px;color:var(--ink3)}
+.st{font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.st-new{background:#EEF0F5;color:var(--ink2)}.st-work{background:var(--ambL);color:var(--ambT)}.st-done{background:var(--grnL);color:var(--grnT)}
+.src{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid var(--grid);border-radius:12px}
+.src .ic{width:40px;height:40px;border-radius:10px;background:var(--priL);color:var(--pri);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.src b{display:block;font-size:14px}.src span{font-size:12px;color:var(--ink3)}
+.drop{border:2px dashed #C5CEE3;border-radius:14px;padding:26px;text-align:center;color:var(--ink2);background:#FAFBFE}
+.step{display:flex;gap:12px;align-items:flex-start}.step .num{width:26px;height:26px;border-radius:50%;background:var(--grnL);color:var(--grnT);display:grid;place-items:center;font-weight:700;font-size:12px;flex:none}
+.cm{display:grid;grid-template-columns:110px 1fr 1fr;gap:6px;font-size:13px}.cm div{padding:12px;border-radius:10px;text-align:center}
+/* phone */
+.phone-wrap{width:1440px;height:1024px;margin:0 auto 60px;background:var(--bg);display:flex;align-items:center;justify-content:center;gap:80px;border-radius:4px;box-shadow:0 10px 40px rgba(14,22,48,.15)}
+.phone{width:390px;height:844px;background:#fff;border-radius:44px;border:10px solid #0E1630;overflow:hidden;display:flex;flex-direction:column}
+.ph-top{background:var(--nav);color:#fff;padding:22px 20px 22px}.ph-body{padding:16px;display:flex;flex-direction:column;gap:12px;background:var(--bg);flex:1}
+.ph-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px}
+#s3 .main,#s4 .main{gap:14px;padding:22px 32px}
+#s3 .card{padding:16px;gap:10px}#s3 .measure{padding:6px 10px}
+#s4 td{padding:7px 6px}
+.tabbar{display:flex;justify-content:space-around;padding:10px 0 18px;border-top:1px solid var(--line);font-size:11px;color:var(--ink3)}.tabbar .on{color:var(--pri);font-weight:600}
+</style>
+</head>
+<body>
+<div class="page-title">LA·Прогноз — MVP (кликабельный прототип)</div>
+<p class="page-sub">7 экранов системы прогнозирования учебных достижений будущих педагогов информатики. Демо-данные: 150 студентов, 6 групп, неделя 8 из 15. Меню слева и кнопки «Открыть» переключают экраны.</p>
+
+<!-- ================= SCREEN 1 ================= -->
+<div class="screen-label">Экран 1 · Дашборд преподавателя</div>
+<section class="screen" id="s1" data-active="Дашборд"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><h1>Дашборд</h1><div class="sub">ОП «Информатика» · 150 студентов, 6 групп · прогноз на 8-й неделе, обновлён 23.10.2026 в 09:40</div></div><a class="btn">Экспорт отчёта</a><a class="btn p" href="#s5">Пересчитать прогноз</a></div>
+ <div class="row">
+  <div class="kpi"><div class="l"><i style="background:var(--pri)"></i>Студентов в анализе</div><div class="v">150</div><div class="h">6 групп · 3 курса · 750 оценок</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--red)"></i>Высокий риск</div><div class="v">22</div><div class="h">14,7% · вероятность FX/F ≥ 50%</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--amb)"></i>Средний риск</div><div class="v">14</div><div class="h">9,3% · вероятность 20–50%</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--teal)"></i>Прогноз среднего балла</div><div class="v">74,8</div><div class="h">по 5 дисциплинам семестра</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--grn)"></i>Точность модели</div><div class="v">±5,4</div><div class="h">MAE в баллах · ROC-AUC 0,97</div></div>
+ </div>
+ <div class="row">
+  <div class="card" style="width:400px"><div><h3>Уровень риска</h3><div class="cs">Вероятность FX/F хотя бы по одной дисциплине</div></div>
+   <div style="display:flex;align-items:center;gap:28px">
+    <svg width="170" height="170" viewBox="0 0 170 170"><g transform="translate(85 85) rotate(-90)" fill="none" stroke-width="29">
+     <circle r="70.5" stroke="#1F9D63" stroke-dasharray="334.6 108.4"/>
+     <circle r="70.5" stroke="#E3A008" stroke-dasharray="39.3 403.7" stroke-dashoffset="-336.6"/>
+     <circle r="70.5" stroke="#D93D42" stroke-dasharray="63.0 380.0" stroke-dashoffset="-377.9"/></g>
+     <text x="85" y="88" text-anchor="middle" font-size="28" font-weight="600" fill="#0E1630">150</text><text x="85" y="108" text-anchor="middle" font-size="12" fill="#8A93A8">студентов</text></svg>
+    <div style="display:flex;flex-direction:column;gap:14px">
+     <div><div class="small" style="color:var(--ink2)">● <span style="color:var(--grn)">■</span> Низкий риск</div><b style="font-size:16px">114 · 76,0%</b></div>
+     <div><div class="small" style="color:var(--ink2)">● <span style="color:var(--amb)">■</span> Средний риск</div><b style="font-size:16px">14 · 9,3%</b></div>
+     <div><div class="small" style="color:var(--ink2)">● <span style="color:var(--red)">■</span> Высокий риск</div><b style="font-size:16px">22 · 14,7%</b></div>
+    </div></div></div>
+  <div class="card grow"><div><h3>Динамика текущего балла по неделям</h3><div class="cs">Средний балл текущего контроля, недели 1–8</div></div>
+   <svg width="620" height="200" viewBox="0 0 620 200" font-size="11" fill="#8A93A8">
+    <g stroke="#EDF0F6"><line x1="36" x2="456" y1="8" y2="8"/><line x1="36" x2="456" y1="38" y2="38"/><line x1="36" x2="456" y1="68" y2="68"/><line x1="36" x2="456" y1="98" y2="98"/><line x1="36" x2="456" y1="158" y2="158"/></g>
+    <line x1="36" x2="456" y1="128" y2="128" stroke="#D93D42" stroke-dasharray="4 4"/>
+    <g text-anchor="end"><text x="28" y="12">90</text><text x="28" y="42">80</text><text x="28" y="72">70</text><text x="28" y="102">60</text><text x="28" y="132">50</text><text x="28" y="162">40</text></g>
+    <g text-anchor="middle"><text x="36" y="182">Н1</text><text x="96" y="182">Н2</text><text x="156" y="182">Н3</text><text x="216" y="182">Н4</text><text x="276" y="182">Н5</text><text x="336" y="182">Н6</text><text x="396" y="182">Н7</text><text x="456" y="182">Н8</text></g>
+    <polyline fill="none" stroke="#4361EE" stroke-width="2" points="36,49.4 96,49.1 156,48.5 216,47.3 276,48.8 336,48.5 396,48.5 456,48.5"/>
+    <polyline fill="none" stroke="#D93D42" stroke-width="2" points="36,111.2 96,113.9 156,116.0 216,118.1 276,123.2 336,125.6 396,130.4 456,127.7"/>
+    <circle cx="456" cy="48.5" r="4" fill="#4361EE" stroke="#fff" stroke-width="2"/><circle cx="456" cy="127.7" r="4" fill="#D93D42" stroke="#fff" stroke-width="2"/>
+    <text x="468" y="51" fill="#4A5470" font-weight="600" font-size="12">Все студенты · 76,5</text>
+    <text x="468" y="117" fill="#4A5470" font-weight="600" font-size="12">Высокий риск · 50,1</text>
+    <text x="468" y="141" fill="#B42318">Порог FX/F — 50</text>
+   </svg></div>
+ </div>
+ <div class="row grow">
+  <div class="card" style="width:430px"><div><h3>Прогноз по группам</h3><div class="cs">Средний прогноз итогового балла · студентов с высоким риском</div></div>
+   <svg width="390" height="230" viewBox="0 0 390 230" font-size="12" text-anchor="middle">
+    <line x1="0" x2="390" y1="174" y2="174" stroke="#E3E8F2"/>
+    <g fill="#4361EE"><rect x="16" y="62.9" width="32" height="111.1" rx="4"/><rect x="81" y="63.9" width="32" height="110.1" rx="4"/><rect x="146" y="69" width="32" height="105" rx="4"/><rect x="211" y="64.2" width="32" height="109.8" rx="4"/><rect x="276" y="58.4" width="32" height="115.6" rx="4"/><rect x="341" y="52.2" width="32" height="121.8" rx="4"/></g>
+    <g font-weight="600" fill="#0E1630"><text x="32" y="56">74,1</text><text x="97" y="57">73,4</text><text x="162" y="62">70,0</text><text x="227" y="57">73,2</text><text x="292" y="51">77,1</text><text x="357" y="45">81,2</text></g>
+    <g fill="#4A5470" font-size="11"><text x="32" y="194">ИНФ-101</text><text x="97" y="194">ИНФ-102</text><text x="162" y="194">ИНФ-201</text><text x="227" y="194">ИНФ-202</text><text x="292" y="194">ИНФ-301</text><text x="357" y="194">ИНФ-302</text></g>
+    <g fill="#B42318" font-size="11"><text x="32" y="211">риск: 3</text><text x="97" y="211">риск: 6</text><text x="162" y="211">риск: 6</text><text x="227" y="211">риск: 3</text><text x="292" y="211">риск: 2</text><text x="357" y="211">риск: 2</text></g>
+   </svg></div>
+  <div class="card grow" style="gap:6px"><div><h3>Требуют внимания</h3><div class="cs">Наибольшая вероятность FX/F · главный сигнал по правилам</div></div>
+   <table><tr><th>Студент</th><th>Группа</th><th>РК1</th><th>Прогноз</th><th>Риск FX/F</th><th>Главный сигнал</th></tr>
+   <tr><td class="n">Тулегенова Аружан</td><td>ИНФ-201</td><td>41</td><td>38,5</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td>Задания в срок: 35%</td></tr>
+   <tr><td class="n">Ермеков Максим</td><td>ИНФ-201</td><td>39</td><td>37,3</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td>Посещаемость: 64%</td></tr>
+   <tr><td class="n">Абдрахманова Жанна</td><td>ИНФ-102</td><td>45</td><td>42,2</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td>Посещаемость: 62%</td></tr>
+   <tr><td class="n">Жумабеков Айдос</td><td>ИНФ-302</td><td>42</td><td>42,1</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td>Задания в срок: 43%</td></tr>
+   <tr><td class="n">Мухамедиев Ерлан</td><td>ИНФ-102</td><td>42</td><td>44,9</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td>Посещаемость: 66%</td></tr></table>
+   <a href="#s2" style="color:var(--pri);font-weight:600;font-size:13px;text-decoration:none;margin-top:6px">Все 22 студента с высоким риском →</a></div>
+ </div>
+</div></section>
+
+<!-- ================= SCREEN 2 ================= -->
+<div class="screen-label">Экран 2 · Студенты: прогноз и риск</div>
+<section class="screen" id="s2" data-active="Студенты"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><h1>Студенты</h1><div class="sub">Прогноз итогового балла и риска FX/F для 150 студентов · неделя 8 из 15</div></div><a class="btn">Экспорт в Excel</a></div>
+ <div style="display:flex;gap:12px;align-items:center">
+  <div class="chip" style="width:240px;color:var(--ink3)">Поиск по ФИО или ID…</div><div class="chip">Группа: все ▾</div><div class="chip">Курс: все ▾</div><div class="chip">Риск: все ▾</div>
+  <div style="flex:1"></div><span class="badge b-h">Высокий</span><b>22</b><span class="badge b-m">Средний</span><b>14</b><span class="badge b-l">Низкий</span><b>114</b></div>
+ <div class="card" style="padding:8px 20px;gap:0">
+  <table><tr><th>ФИО</th><th>Группа</th><th>РК1, ср.</th><th>Посещаемость</th><th>Задания в срок</th><th>LMS, ч</th><th>Прогноз</th><th>Оценка</th><th>Риск FX/F ↓</th><th>Действие</th></tr>
+  <tr><td class="n">Тулегенова Аружан</td><td>ИНФ-201</td><td>41</td><td>73%</td><td>35%</td><td>6,7</td><td>38,5</td><td>FX</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Ермеков Максим</td><td>ИНФ-201</td><td>39</td><td>64%</td><td>31%</td><td>4,9</td><td>37,3</td><td>FX</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Абдрахманова Жанна</td><td>ИНФ-102</td><td>45</td><td>62%</td><td>31%</td><td>4,8</td><td>42,2</td><td>FX</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Жумабеков Айдос</td><td>ИНФ-302</td><td>42</td><td>72%</td><td>43%</td><td>6,1</td><td>42,1</td><td>FX</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Мухамедиев Ерлан</td><td>ИНФ-102</td><td>42</td><td>66%</td><td>45%</td><td>5,4</td><td>44,9</td><td>FX</td><td><span class="badge b-h">Высокий</span> &gt;99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Нурланов Руслан</td><td>ИНФ-102</td><td>50</td><td>69%</td><td>46%</td><td>5,8</td><td>50,1</td><td>D</td><td><span class="badge b-h">Высокий</span> 99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Жумабеков Ержан</td><td>ИНФ-101</td><td>50</td><td>76%</td><td>59%</td><td>8,1</td><td>52,2</td><td>D</td><td><span class="badge b-h">Высокий</span> 99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Абдрахманов Алихан</td><td>ИНФ-202</td><td>50</td><td>68%</td><td>53%</td><td>6,5</td><td>48,9</td><td>FX</td><td><span class="badge b-h">Высокий</span> 99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Омарова Анна</td><td>ИНФ-201</td><td>53</td><td>76%</td><td>48%</td><td>7,0</td><td>51,1</td><td>D</td><td><span class="badge b-h">Высокий</span> 99%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr><td class="n">Жумабеков Алихан</td><td>ИНФ-201</td><td>48</td><td>80%</td><td>62%</td><td>9,4</td><td>49,9</td><td>FX</td><td><span class="badge b-h">Высокий</span> 98%</td><td><a class="btn sm">Открыть</a></td></tr>
+  <tr class="sel"><td class="n">Исаева Сабина</td><td>ИНФ-101</td><td>53</td><td>75%</td><td>50%</td><td>6,8</td><td>53,4</td><td>D</td><td><span class="badge b-h">Высокий</span> 95%</td><td><a class="btn sm p" href="#s3">Открыть</a></td></tr>
+  <tr><td class="n">Ким Даниил</td><td>ИНФ-202</td><td>50</td><td>84%</td><td>65%</td><td>10,1</td><td>51,8</td><td>D</td><td><span class="badge b-h">Высокий</span> 94%</td><td><a class="btn sm">Открыть</a></td></tr></table>
+  <div style="display:flex;align-items:center;gap:8px;padding:14px 6px 8px"><span class="ink3" style="flex:1;font-size:13px">Показано 1–12 из 150 · сортировка по вероятности FX/F</span>
+   <span class="btn sm">‹</span><span class="btn sm p">1</span><span class="btn sm">2</span><span class="btn sm">3</span><span class="btn sm">…</span><span class="btn sm">13</span><span class="btn sm">›</span></div>
+ </div>
+ <div class="note">Риск FX/F — вероятность получить итоговую оценку ниже 50 баллов хотя бы по одной дисциплине. Высокий ≥ 50%, средний 20–50%, низкий &lt; 20%. Прогноз — подсказка для преподавателя, решение принимает человек.</div>
+</div></section>
+
+<!-- ================= SCREEN 3 ================= -->
+<div class="screen-label">Экран 3 · Карточка студента</div>
+<section class="screen" id="s3" data-active="Студенты"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><div class="crumbs"><a href="#s2" style="color:inherit;text-decoration:none">Студенты</a> / Исаева Сабина</div>
+  <div style="display:flex;gap:12px;align-items:center"><div class="ava" style="width:48px;height:48px;background:var(--priL);color:var(--pri);font-size:16px">ИС</div>
+  <div><div style="display:flex;gap:10px;align-items:center"><h1 style="font-size:26px;line-height:34px">Исаева Сабина</h1><span class="badge b-h">Высокий риск</span></div>
+  <div class="sub" style="font-size:13px">ИНФ-101 · 1 курс · ID S004 · ЕНТ 76 баллов · GPA: первый семестр, данных нет</div></div></div></div>
+  <a class="btn" href="#s7">Профиль студента</a><a class="btn p" href="#s4">Назначить меры</a></div>
+ <div class="row">
+  <div class="kpi"><div class="l"><i style="background:var(--teal)"></i>Прогноз итогового балла</div><div class="v">53,4 · D</div><div class="h">80%-интервал: 45–62 балла</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--red)"></i>Риск FX/F</div><div class="v">95%</div><div class="h">хотя бы одна оценка ниже 50</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--amb)"></i>Дисциплин с прогнозом FX</div><div class="v">2 из 5</div><div class="h">Python, Введение в пед. профессию</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--grn)"></i>Если выполнить меры</div><div class="v">58,2 · D+</div><div class="h">риск снизится с 95% до 69%</div></div>
+ </div>
+ <div class="row">
+  <div class="card grow"><div><h3>Текущий балл и прогноз</h3><div class="cs">Факт по неделям 1–8 · прогноз итога с 80%-интервалом · сценарий «если выполнить меры»</div></div>
+   <svg width="620" height="206" viewBox="0 0 620 206" font-size="11" fill="#8A93A8">
+    <g stroke="#EDF0F6"><line x1="32" x2="502" y1="10" y2="10"/><line x1="32" x2="502" y1="52.5" y2="52.5"/><line x1="32" x2="502" y1="95" y2="95"/><line x1="32" x2="502" y1="137.5" y2="137.5"/><line x1="32" x2="502" y1="180" y2="180"/></g>
+    <g text-anchor="end"><text x="24" y="14">75</text><text x="24" y="56">65</text><text x="24" y="99">55</text><text x="24" y="141">45</text><text x="24" y="184">35</text></g>
+    <line x1="32" x2="502" y1="116.3" y2="116.3" stroke="#D93D42" stroke-dasharray="4 4"/><text x="512" y="134" fill="#B42318">Порог FX/F — 50</text>
+    <g text-anchor="middle"><text x="32" y="200">Н1</text><text x="84" y="200">Н2</text><text x="136" y="200">Н3</text><text x="189" y="200">Н4</text><text x="241" y="200">Н5</text><text x="293" y="200">Н6</text><text x="345" y="200">Н7</text><text x="398" y="200">Н8</text><text x="502" y="200">Итог</text></g>
+    <polygon points="398,97.1 502,64.4 502,139.2" fill="#0EA5A4" fill-opacity=".14"/>
+    <polyline fill="none" stroke="#4361EE" stroke-width="2" points="32,105.0 84,90.5 136,110.5 189,93.9 241,97.3 293,106.7 345,99.9 398,97.1"/>
+    <line x1="398" y1="97.1" x2="502" y2="101.8" stroke="#0EA5A4" stroke-width="2" stroke-dasharray="6 4"/>
+    <line x1="398" y1="97.1" x2="502" y2="81.4" stroke="#1F9D63" stroke-width="2" stroke-dasharray="2 4"/>
+    <circle cx="398" cy="97.1" r="4" fill="#4361EE" stroke="#fff" stroke-width="2"/><circle cx="502" cy="101.8" r="5" fill="#0EA5A4" stroke="#fff" stroke-width="2"/><circle cx="502" cy="81.4" r="5" fill="#1F9D63" stroke="#fff" stroke-width="2"/>
+    <text x="512" y="80" fill="#4A5470" font-weight="600" font-size="12">с мерами 58,2</text><text x="512" y="104" fill="#4A5470" font-weight="600" font-size="12">прогноз 53,4</text>
+   </svg>
+   <div class="legend"><span><i style="background:var(--pri)"></i>Факт (текущий балл)</span><span><i style="background:var(--teal)"></i>Прогноз итога ± 80%-интервал</span><span><i style="background:var(--grn)"></i>Если выполнить меры</span></div></div>
+  <div class="card" style="width:430px"><div><h3>Почему такой прогноз</h3><div class="cs">Вклад факторов в баллах относительно среднего студента (SHAP)</div></div>
+   <svg width="390" height="214" viewBox="0 0 390 214" font-size="13">
+    <line x1="250" x2="250" y1="0" y2="212" stroke="#E3E8F2"/>
+    <g fill="#4A5470"><text x="0" y="18">Балл РК1</text><text x="0" y="48">Тесты в LMS</text><text x="0" y="78">Посещаемость</text><text x="0" y="108">Задания в срок</text><text x="0" y="138">Балл ЕНТ</text><text x="0" y="168">Время в LMS</text><text x="0" y="198">Первый курс</text></g>
+    <g fill="#D93D42"><rect x="140" y="6" width="110" height="16" rx="4"/><rect x="230" y="36" width="20" height="16" rx="4"/><rect x="238" y="66" width="12" height="16" rx="4"/><rect x="241" y="96" width="9" height="16" rx="4"/><rect x="242.5" y="126" width="7.5" height="16" rx="3"/><rect x="246.3" y="156" width="3.7" height="16" rx="2"/></g>
+    <rect x="250" y="186" width="3.7" height="16" rx="2" fill="#0EA5A4"/>
+    <g font-size="12" font-weight="600" fill="#0E1630" text-anchor="end"><text x="134" y="19">−14,9</text><text x="224" y="49">−2,7</text><text x="232" y="79">−1,6</text><text x="235" y="109">−1,2</text><text x="236" y="139">−1,0</text><text x="240" y="169">−0,5</text></g>
+    <text x="260" y="199" font-size="12" font-weight="600" fill="#0E1630">+0,5</text>
+   </svg><div class="small ink3">Шкала «Балл РК1» сокращена: вклад −14,9 балла.</div></div>
+ </div>
+ <div class="row grow">
+  <div class="card grow" style="gap:4px"><div style="margin-bottom:8px"><h3>Прогноз по дисциплинам</h3><div class="cs">Осенний семестр 2026 · данные на 8-й неделе</div></div>
+   <table><tr><th>Дисциплина</th><th>РК1</th><th>Посещ.</th><th>Задания</th><th>Прогноз</th><th>Оценка</th><th>P(FX/F)</th></tr>
+   <tr><td class="n">Основы программирования (Python)</td><td>47</td><td>72%</td><td>61%</td><td>48,9</td><td>FX</td><td style="color:var(--redT);font-weight:600">56%</td></tr>
+   <tr><td class="n">Математика для информатиков</td><td>53</td><td>76%</td><td>48%</td><td>53,5</td><td>D</td><td style="color:var(--ambT);font-weight:600">31%</td></tr>
+   <tr><td class="n">Информационно-коммуникационные технологии</td><td>75</td><td>76%</td><td>49%</td><td>67,2</td><td>C</td><td style="color:var(--grnT);font-weight:600">1%</td></tr>
+   <tr><td class="n">Дискретная математика</td><td>48</td><td>79%</td><td>59%</td><td>50,9</td><td>D</td><td style="color:var(--ambT);font-weight:600">45%</td></tr>
+   <tr><td class="n">Введение в педагогическую профессию</td><td>42</td><td>71%</td><td>35%</td><td>46,4</td><td>FX</td><td style="color:var(--redT);font-weight:600">70%</td></tr></table></div>
+  <div class="card" style="width:430px;gap:8px"><div style="margin-bottom:4px"><h3>Рекомендуемые меры</h3><div class="cs">Сформированы правилами «сигнал → мера»</div></div>
+   <div class="measure on"><div class="cb">✓</div><div><b>Встреча с эдвайзером, план поддержки</b><span>Риск FX/F 95% · Эдвайзер · 3 дня</span></div></div>
+   <div class="measure on"><div class="cb">✓</div><div><b>Консультация по темам РК1</b><span>РК1: 42 и 47 баллов · Преподаватель · 2 недели</span></div></div>
+   <div class="measure on"><div class="cb">✓</div><div><b>Индивидуальный график сдачи заданий</b><span>Задания в срок 50% · Преподаватель · 1 неделя</span></div></div>
+   <div class="measure"><div class="cb"></div><div><b>Беседа о посещаемости</b><span>Посещаемость 74,8% · Эдвайзер · 1 неделя</span></div></div>
+   <div class="measure"><div class="cb"></div><div><b>Тренировочные тесты по слабым темам</b><span>Тесты LMS 53 · Система · сразу</span></div></div>
+   <a class="btn p" href="#s4">Назначить выбранные (3)</a></div>
+ </div>
+</div></section>
+
+<!-- ================= SCREEN 4 ================= -->
+<div class="screen-label">Экран 4 · Решения и меры</div>
+<section class="screen" id="s4" data-active="Решения и меры"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><h1>Решения и меры</h1><div class="sub">Педагогические меры по сигналам модели · цикл: прогноз → мера → выполнение → пересчёт через 2 недели</div></div><a class="btn">Фильтр: все группы ▾</a><a class="btn p">Новая мера</a></div>
+ <div class="row">
+  <div class="kpi"><div class="l"><i style="background:var(--pri)"></i>Рекомендовано системой</div><div class="v">149</div><div class="h">мер для 48 студентов с сигналами</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--red)"></i>Студентов с высоким риском</div><div class="v">22</div><div class="h">все получают встречу с эдвайзером</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--grn)"></i>Ожидаемый эффект мер</div><div class="v">+4,9</div><div class="h">балла к прогнозу в среднем (22 студента)</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--teal)"></i>Следующий пересчёт</div><div class="v">06.11</div><div class="h">неделя 10 · оценка эффекта мер</div></div>
+ </div>
+ <div class="row grow">
+  <div class="card grow" style="gap:4px"><div style="margin-bottom:8px"><h3>Журнал мер</h3><div class="cs">Меры, назначенные преподавателем или эдвайзером · ожидаемый эффект рассчитан моделью («что если»)</div></div>
+   <table><tr><th>Студент</th><th>Мера</th><th>Ответственный</th><th>Срок</th><th>Статус</th><th>Прогноз: сейчас → с мерами</th><th>Риск FX/F</th></tr>
+   <tr class="sel"><td class="n">Исаева Сабина<div class="small ink3">ИНФ-101</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Ахметова Г.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>53,4 → <b>58,2</b></td><td>95% → <b>69%</b></td></tr>
+   <tr><td class="n">Омарова Мадина<div class="small ink3">ИНФ-301</div></td><td>Беседа о посещаемости, уведомление</td><td>Эдвайзер группы</td><td>05.12</td><td><span class="st st-work">В работе</span></td><td>52,9 → <b>59,8</b></td><td>93% → <b>40%</b></td></tr>
+   <tr><td class="n">Смирнов Ержан<div class="small ink3">ИНФ-301</div></td><td>Индивидуальный график сдачи заданий</td><td>Преподаватель</td><td>06.12</td><td><span class="st st-work">В работе</span></td><td>52,1 → <b>58,0</b></td><td>93% → <b>54%</b></td></tr>
+   <tr><td class="n">Оспанов Ерлан<div class="small ink3">ИНФ-102</div></td><td>Консультация по темам РК1</td><td>Преподаватель</td><td>10.12</td><td><span class="st st-new">Назначена</span></td><td>55,2 → <b>60,9</b></td><td>89% → <b>50%</b></td></tr>
+   <tr><td class="n">Кузнецова Мадина<div class="small ink3">ИНФ-201</div></td><td>Тренировочные тесты по слабым темам</td><td>Система</td><td>сразу</td><td><span class="st st-done">Выполнена</span></td><td>55,9 → <b>59,0</b></td><td>72% → <b>45%</b></td></tr>
+   <tr><td class="n">Омарова Алия<div class="small ink3">ИНФ-101</div></td><td>Беседа о посещаемости, уведомление</td><td>Эдвайзер группы</td><td>04.12</td><td><span class="st st-done">Выполнена</span></td><td>60,1 → <b>65,7</b></td><td>69% → <b>24%</b></td></tr>
+   <tr><td class="n">Жумабекова Камила<div class="small ink3">ИНФ-102</div></td><td>Индивидуальный график сдачи заданий</td><td>Преподаватель</td><td>06.12</td><td><span class="st st-work">В работе</span></td><td>58,4 → <b>63,2</b></td><td>61% → <b>26%</b></td></tr>
+   <tr><td class="n">Нурланов Руслан<div class="small ink3">ИНФ-102</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Ахметова Г.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>50,1 → <b>56,2</b></td><td>99% → <b>85%</b></td></tr></table>
+   <div class="small ink3" style="margin-top:10px">«С мерами» — прогноз модели при посещаемости ≥ 90%, сдаче заданий в срок ≥ 90% и ≥ 10 ч в LMS. Статусы в журнале — пример заполнения.</div></div>
+  <div style="width:400px;display:flex;flex-direction:column;gap:16px">
+   <div class="card"><div><h3>Сигналы по правилам</h3><div class="cs">Сколько раз сработало правило · 150 студентов</div></div>
+    <svg width="360" height="196" viewBox="0 0 360 196" font-size="12">
+     <g fill="#4A5470"><text x="0" y="16">Задания в срок &lt; 65%</text><text x="0" y="48">Тесты LMS &lt; 60</text><text x="0" y="80">Посещаемость &lt; 75%</text><text x="0" y="112">Риск FX/F ≥ 50%</text><text x="0" y="144">РК1 &lt; 50 баллов</text><text x="0" y="176">Время в LMS &lt; 7 ч</text></g>
+     <g fill="#4361EE"><rect x="150" y="4" width="160" height="16" rx="4"/><rect x="150" y="36" width="141.7" height="16" rx="4"/><rect x="150" y="68" width="105.1" height="16" rx="4"/><rect x="150" y="100" width="100.6" height="16" rx="4"/><rect x="150" y="132" width="86.9" height="16" rx="4"/><rect x="150" y="164" width="86.9" height="16" rx="4"/></g>
+     <g font-weight="600" fill="#0E1630"><text x="316" y="17">35</text><text x="297" y="49">31</text><text x="261" y="81">23</text><text x="257" y="113">22</text><text x="243" y="145">19</text><text x="243" y="177">19</text></g>
+    </svg></div>
+   <div class="card" style="flex:1"><div><h3>Правила «сигнал → мера»</h3><div class="cs">Пороги задаются в настройках</div></div>
+    <div class="small" style="display:flex;flex-direction:column;gap:9px;color:var(--ink2)">
+     <div><b style="color:var(--ink)">Риск ≥ 50%</b> → встреча с эдвайзером · 3 дня</div>
+     <div><b style="color:var(--ink)">Посещаемость &lt; 75%</b> → беседа, уведомление · 1 нед.</div>
+     <div><b style="color:var(--ink)">Задания &lt; 65%</b> → индивидуальный график · 1 нед.</div>
+     <div><b style="color:var(--ink)">РК1 &lt; 50</b> → консультация, доп. задание · 2 нед.</div>
+     <div><b style="color:var(--ink)">LMS &lt; 7 ч</b> → материалы и тренажёр · сразу</div>
+     <div><b style="color:var(--ink)">Тесты &lt; 60</b> → тренировочные тесты · сразу</div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= SCREEN 5 ================= -->
+<div class="screen-label">Экран 5 · Загрузка данных</div>
+<section class="screen" id="s5" data-active="Загрузка данных"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><h1>Загрузка данных</h1><div class="sub">Источники данных, проверка качества и пересчёт прогноза · последний пересчёт 23.10.2026 в 09:40</div></div><a class="btn">Шаблон CSV</a><a class="btn p" href="#s1">Пересчитать прогноз</a></div>
+ <div class="row grow">
+  <div class="card grow"><div><h3>Источники данных</h3><div class="cs">Неделя 8 из 15 · все источники обновлены</div></div>
+   <div class="drop"><b style="font-size:15px;color:var(--ink)">Перетащите файлы CSV или Excel сюда</b><div class="small" style="margin-top:6px">или <span style="color:var(--pri);font-weight:600">выберите на компьютере</span> · до 20 МБ · кодировка UTF-8</div></div>
+   <div class="src"><div class="ic">АИС</div><div style="flex:1"><b>Оценки РК1 · АИС вуза (Platonus / Univer)</b><span>current_150_students_week8.csv · 750 записей · 150 студентов × 5 дисциплин</span></div><span class="badge b-l">Проверено</span></div>
+   <div class="src"><div class="ic">ЖП</div><div style="flex:1"><b>Посещаемость · электронный журнал</b><span>750 записей · доля посещённых занятий по дисциплине</span></div><span class="badge b-l">Проверено</span></div>
+   <div class="src"><div class="ic">LMS</div><div style="flex:1"><b>Активность · LMS Moodle</b><span>750 записей · задания в срок, часы в курсе, тесты</span></div><span class="badge b-l">Проверено</span></div>
+   <div class="src"><div class="ic">ЕНТ</div><div style="flex:1"><b>ЕНТ и GPA · приёмная комиссия и АИС</b><span>150 студентов · у 50 студентов 1 курса GPA ещё нет</span></div><span class="badge b-m">Пропуски заполнены</span></div>
+   <div class="src"><div class="ic">ИСТ</div><div style="flex:1"><b>История для обучения модели</b><span>history_300_students.csv · 300 студентов прошлых потоков · 1500 итоговых оценок</span></div><span class="badge b-l">Проверено</span></div>
+  </div>
+  <div style="width:440px;display:flex;flex-direction:column;gap:16px">
+   <div class="card"><div><h3>Проверка качества данных</h3><div class="cs">Автоматически при каждой загрузке</div></div>
+    <div class="step"><div class="num">✓</div><div><b>Структура и типы полей</b><div class="small ink3">12 обязательных полей найдены</div></div></div>
+    <div class="step"><div class="num">✓</div><div><b>Дубликаты</b><div class="small ink3">0 повторяющихся записей</div></div></div>
+    <div class="step"><div class="num">✓</div><div><b>Диапазоны значений</b><div class="small ink3">баллы 0–100, посещаемость 0–100%, ЕНТ 75–140</div></div></div>
+    <div class="step"><div class="num" style="background:var(--ambL);color:var(--ambT)">!</div><div><b>Пропуски GPA у 1 курса</b><div class="small ink3">50 студентов: заменено средним + признак «первый курс»</div></div></div>
+    <div class="step"><div class="num">✓</div><div><b>Обезличивание для модели</b><div class="small ink3">ФИО заменены на ID S001–S150</div></div></div></div>
+   <div class="card" style="flex:1"><div><h3>Пересчёт прогноза</h3><div class="cs">Конвейер обработки</div></div>
+    <div class="small" style="display:flex;flex-direction:column;gap:10px;color:var(--ink2)">
+     <div>1. Импорт и проверка → <b style="color:var(--grnT)">готово</b></div>
+     <div>2. Расчёт 7 признаков → <b style="color:var(--grnT)">готово</b></div>
+     <div>3. Прогноз (ridge-регрессия) → <b style="color:var(--grnT)">готово</b>, 750 оценок</div>
+     <div>4. Риск FX/F и уровни → <b style="color:var(--grnT)">готово</b>: 22 / 14 / 114</div>
+     <div>5. Объяснение (SHAP) и меры → <b style="color:var(--grnT)">готово</b>, 149 мер</div></div>
+    <div class="bar" style="background:var(--grid)"><i style="width:100%;background:var(--grn)"></i></div>
+    <div class="small ink3">Время расчёта: 2 секунды · автоматический пересчёт по понедельникам</div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= SCREEN 6 ================= -->
+<div class="screen-label">Экран 6 · Качество модели</div>
+<section class="screen" id="s6" data-active="Качество модели"><aside class="side"></aside>
+<div class="main">
+ <div class="top"><div class="t"><h1>Качество модели</h1><div class="sub">Модель v1.0 · гребневая регрессия · обучена на 300 студентах прошлых потоков (1500 оценок) · 5-кратная кросс-валидация</div></div><a class="btn">Отчёт о модели</a><a class="btn p">Переобучить</a></div>
+ <div class="row">
+  <div class="kpi"><div class="l"><i style="background:var(--teal)"></i>MAE</div><div class="v">5,44</div><div class="h">средняя ошибка в баллах · цель ≤ 7</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--pri)"></i>R²</div><div class="v">0,824</div><div class="h">доля объяснённой вариации балла</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--grn)"></i>ROC-AUC</div><div class="v">0,972</div><div class="h">различение FX/F · цель ≥ 0,80</div></div>
+  <div class="kpi"><div class="l"><i style="background:var(--red)"></i>Recall</div><div class="v">0,81</div><div class="h">найдено 101 из 125 случаев FX/F · цель ≥ 0,80</div></div>
+ </div>
+ <div class="row grow">
+  <div class="card grow"><div><h3>Сравнение с базовым уровнем</h3><div class="cs">Базовый уровень: «итоговая оценка = балл РК1» · кросс-валидация на истории</div></div>
+   <table><tr><th>Метрика</th><th>Модель (ridge)</th><th>Базовый уровень</th><th>Что значит</th></tr>
+   <tr><td class="n">MAE, баллов</td><td><b>5,44</b></td><td>6,01</td><td>меньше — точнее</td></tr>
+   <tr><td class="n">RMSE, баллов</td><td><b>6,91</b></td><td>7,75</td><td>меньше — меньше крупных ошибок</td></tr>
+   <tr><td class="n">R²</td><td><b>0,824</b></td><td>0,778</td><td>больше — лучше</td></tr>
+   <tr><td class="n">ROC-AUC</td><td><b>0,972</b></td><td>0,965</td><td>больше — лучше различает риск</td></tr>
+   <tr><td class="n">Recall (полнота)</td><td><b>0,81</b></td><td>0,55</td><td>не пропустить студента в риске</td></tr>
+   <tr><td class="n">Precision (точность)</td><td>0,60</td><td><b>0,76</b></td><td>доля верных сигналов</td></tr>
+   <tr><td class="n">F1</td><td><b>0,69</b></td><td>0,64</td><td>баланс полноты и точности</td></tr></table>
+   <div class="note">Порог сигнала 0,25 выбран так, чтобы полнота была не ниже 0,8: лишний сигнал стоит дешевле, чем пропущенный студент. Значения получены на демонстрационных данных.</div></div>
+  <div style="width:440px;display:flex;flex-direction:column;gap:16px">
+   <div class="card"><div><h3>Важность признаков</h3><div class="cs">Доля |коэффициента| стандартизированной модели</div></div>
+    <svg width="400" height="250" viewBox="0 0 400 250" font-size="12">
+     <g fill="#4A5470"><text x="0" y="16">Балл РК1</text><text x="0" y="47">Тесты в LMS</text><text x="0" y="78">Посещаемость</text><text x="0" y="109">Задания в срок</text><text x="0" y="140">GPA прошлых сем.</text><text x="0" y="171">Балл ЕНТ</text><text x="0" y="202">Время в LMS</text><text x="0" y="233">Первый курс</text></g>
+     <g fill="#4361EE"><rect x="130" y="4" width="200" height="16" rx="4"/><rect x="130" y="35" width="42.8" height="16" rx="4"/><rect x="130" y="66" width="33.4" height="16" rx="4"/><rect x="130" y="97" width="17.5" height="16" rx="4"/><rect x="130" y="128" width="15.2" height="16" rx="4"/><rect x="130" y="159" width="12.8" height="16" rx="4"/><rect x="130" y="190" width="8.8" height="16" rx="4"/><rect x="130" y="221" width="6.7" height="16" rx="3"/></g>
+     <g font-weight="600" fill="#0E1630"><text x="336" y="17">59,3%</text><text x="179" y="48">12,7%</text><text x="170" y="79">9,9%</text><text x="154" y="110">5,2%</text><text x="152" y="141">4,5%</text><text x="149" y="172">3,8%</text><text x="145" y="203">2,6%</text><text x="143" y="234">2,0%</text></g>
+    </svg></div>
+   <div class="card" style="flex:1"><div><h3>Матрица ошибок (риск FX/F)</h3><div class="cs">1500 оценок истории · порог 0,25</div></div>
+    <div class="cm"><span></span><b class="small ink3" style="text-align:center">Факт: FX/F</b><b class="small ink3" style="text-align:center">Факт: сдал</b>
+     <b class="small ink3" style="align-self:center">Сигнал: риск</b><div style="background:var(--grnL)"><b style="font-size:18px">101</b><div class="small">верно найдено</div></div><div style="background:var(--ambL)"><b style="font-size:18px">67</b><div class="small">лишний сигнал</div></div>
+     <b class="small ink3" style="align-self:center">Нет сигнала</b><div style="background:var(--redL)"><b style="font-size:18px">24</b><div class="small">пропущено</div></div><div style="background:var(--grid)"><b style="font-size:18px">1308</b><div class="small">верно без риска</div></div></div></div>
+  </div>
+ </div>
+</div></section>
+
+<!-- ================= SCREEN 7 ================= -->
+<div class="screen-label">Экран 7 · Мобильный экран студента</div>
+<section class="phone-wrap" id="s7">
+ <div style="width:420px">
+  <h1 style="font-family:Unbounded;font-size:24px;line-height:32px">Личный прогноз для студента</h1>
+  <p class="sub" style="margin-top:12px;font-size:15px">Студент видит свой прогноз и конкретные шаги. Формулировки поддерживающие: вместо «высокий риск» — «нужна поддержка», вместо ярлыков — что сделать и сколько баллов это даст.</p>
+  <div class="note" style="margin-top:20px">Принцип этики: прогноз не наказывает и не навешивает ярлык. Студент видит те же факторы, что и преподаватель, и может повлиять на результат.</div>
+  <a class="btn" href="#s3" style="margin-top:20px">← Вернуться к карточке студента</a>
+ </div>
+ <div class="phone">
+  <div class="ph-top"><div class="small" style="color:var(--navT)">Осенний семестр 2026 · неделя 8</div><div style="font-size:20px;font-weight:600;margin-top:4px">Привет, Сабина!</div>
+   <div style="display:flex;align-items:end;gap:10px;margin-top:14px"><div style="font-size:40px;font-weight:700;line-height:44px">53,4</div><div style="padding-bottom:6px"><div style="font-weight:600">прогноз итогового балла · D</div><div class="small" style="color:var(--navT)">средний по 5 дисциплинам</div></div></div></div>
+  <div class="ph-body">
+   <div class="ph-card" style="background:var(--ambL);border-color:var(--ambL)"><b style="color:var(--ambT)">Нужна поддержка по 2 дисциплинам</b><div class="small" style="color:var(--ink2);margin-top:4px">Основы программирования и Введение в педагогическую профессию: прогноз пока ниже 50 баллов.</div></div>
+   <div class="ph-card"><b>Что поможет · до +4,9 балла</b>
+    <div class="small" style="display:flex;flex-direction:column;gap:9px;margin-top:10px;color:var(--ink2)">
+     <div>☐ Сдать задания по графику — сейчас в срок 50%</div>
+     <div>☐ Консультация по темам РК1 — четверг, 15:00, ауд. 214</div>
+     <div>☐ Посещать занятия — сейчас 74,8%, цель 90%</div>
+     <div>☐ 3 тренировочных теста в Moodle</div></div>
+    <div class="small" style="margin-top:10px;color:var(--grnT);font-weight:600">Если выполнить: прогноз 58,2 · D+</div></div>
+   <div class="ph-card"><b>Мои дисциплины</b>
+    <div class="small" style="display:flex;flex-direction:column;gap:7px;margin-top:8px">
+     <div style="display:flex;justify-content:space-between"><span>Основы программирования</span><b style="color:var(--redT)">48,9</b></div>
+     <div style="display:flex;justify-content:space-between"><span>Математика для информатиков</span><b>53,5</b></div>
+     <div style="display:flex;justify-content:space-between"><span>ИКТ</span><b>67,2</b></div>
+     <div style="display:flex;justify-content:space-between"><span>Дискретная математика</span><b>50,9</b></div>
+     <div style="display:flex;justify-content:space-between"><span>Введение в пед. профессию</span><b style="color:var(--redT)">46,4</b></div></div></div>
+   <a class="btn p" style="width:100%">Записаться к эдвайзеру</a>
+  </div>
+  <div class="tabbar"><span class="on">Прогноз</span><span>Задания</span><span>Расписание</span><span>Профиль</span></div>
+ </div>
+</section>
+
+<script>
+const NAV=[['Дашборд','#s1','<rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>'],
+['Студенты','#s2','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'],
+['Решения и меры','#s4','<path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/>'],
+['Загрузка данных','#s5','<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>'],
+['Качество модели','#s6','<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>']];
+document.querySelectorAll('section.screen').forEach(s=>{const a=s.dataset.active;s.querySelector('.side').innerHTML=
+`<div class="logo"><div class="mark">LA</div><div><b>LA·Прогноз</b><small>Learning Analytics</small></div></div><div class="sec">МЕНЮ</div>`+
+NAV.map(([n,h,ic])=>`<a class="nav${n===a?' on':''}" href="${h}"><svg viewBox="0 0 24 24">${ic}</svg>${n}</a>`).join('')+
+`<div class="spacer"></div><div class="sem"><b>Осенний семестр 2026</b><span>Неделя 8 из 15 · после РК1</span><div class="bar"><i></i></div></div>
+<div class="user"><div class="ava">ГА</div><div><b>Ахметова Гульнара</b><span>Преподаватель · эдвайзер</span></div></div>`;});
+</script>
+</body>
+</html>

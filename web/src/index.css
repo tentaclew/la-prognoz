@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+/* Дизайн-токены LA·Прогноз — те же значения, что в Figma (UI-кит) */
+@theme {
+  --font-sans: "Onest", system-ui, sans-serif;
+  --font-display: "Unbounded", "Onest", sans-serif;
+
+  --color-bg: #F4F6FB;
+  --color-card: #FFFFFF;
+  --color-line: #E3E8F2;
+  --color-grid: #EDF0F6;
+  --color-ink: #0E1630;
+  --color-ink-2: #4A5470;
+  --color-ink-3: #8A93A8;
+  --color-pri: #4361EE;
+  --color-pri-soft: #EEF1FE;
+  --color-nav: #0E1630;
+  --color-nav-2: #1B2547;
+  --color-nav-text: #AEB8D3;
+  --color-forecast: #0EA5A4;
+
+  /* статусы риска: цвет точки + отдельный тёмный цвет текста (контраст) */
+  --color-risk-high: #D93D42;   --color-risk-high-text: #B42318; --color-risk-high-soft: #FDECEC;
+  --color-risk-mid: #E3A008;    --color-risk-mid-text: #8A5A00;  --color-risk-mid-soft: #FEF3DF;
+  --color-risk-low: #1F9D63;    --color-risk-low-text: #136C43;  --color-risk-low-soft: #E5F5EC;
+
+  --radius-card: 16px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body { @apply bg-bg text-ink font-sans antialiased; }
+table, .tabular { font-variant-numeric: tabular-nums; }
+h1, h2, h3, b, strong { font-weight: 500; }
+:focus-visible { outline: 2px solid var(--color-pri); outline-offset: 2px; }
+/* Движение — одна кривая и две длительности на весь интерфейс */
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.rise { animation: rise .4s var(--ease-out) both; }
+main > *:nth-child(2) .rise, main > .rise:nth-child(2) { animation-delay: .05s; }
+main > *:nth-child(3) .rise, main > .rise:nth-child(3) { animation-delay: .1s; }
+main > *:nth-child(4) .rise, main > .rise:nth-child(4) { animation-delay: .15s; }
+.bar-grow { transform-origin: left; animation: grow .5s var(--ease-out) .15s both; }
+.right-1\/2.bar-grow { transform-origin: right; }
+.row-link { transition: background-color .15s; }
+.row-link:hover td, .row-link:focus-visible td { background: var(--color-bg); }
+.row-link:focus-visible { outline: 2px solid var(--color-pri); outline-offset: -2px; }
+/* прокрутка чисел по разрядам (приём из analytics-dashboard ObsidianUI) */
+.roll { display: inline-flex; overflow: hidden; height: 1.2em; line-height: 1.2em; vertical-align: bottom; }
+.roll > span { display: inline-flex; flex-direction: column; transition: transform .7s var(--ease-out); }
+.roll > span > span { height: 1.2em; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Печать отчёта: только сам отчёт, без меню и кнопок */
+@media print {
+  @page { size: A4; margin: 12mm; }
+  body { background: #fff; }
+  aside, .print-hide { display: none !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .report { border: 0 !important; padding: 0 !important; max-width: none !important; }
+  .rise { animation: none !important; }
+}
