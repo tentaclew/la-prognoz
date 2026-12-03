@@ -7,7 +7,7 @@ export type NoteKind = 'Беседа' | 'Звонок' | 'Сообщение' | 
 export interface Note { key: string; id: string; kind: NoteKind; text: string; at: string; author: string }
 export type Role = 'teacher' | 'head' | 'student'
 export const ROLES: Record<Role, { label: string; person: string; initials: string }> = {
-  teacher: { label: 'Преподаватель · эдвайзер', person: 'Ахметова Гульнара', initials: 'ГА' },
+  teacher: { label: 'Преподаватель · эдвайзер', person: 'Турсынбай Нургуль Файзуллаевна', initials: 'ТН' },
   head: { label: 'Руководитель ОП', person: 'Сейткали Марат', initials: 'СМ' },
   student: { label: 'Студент · ИНФ-101', person: 'Исаева Сабина', initials: 'ИС' },
 }

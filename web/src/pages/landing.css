@@ -22,7 +22,7 @@ main:focus { outline: none; }
 
 .hero { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
 .eyebrow { font-size: 13px; font-weight: 500; color: var(--color-ink-3); margin-bottom: 18px; }
-.hero h1 { font: 500 clamp(36px, 5.2vw, 68px)/1.06 var(--font-display); letter-spacing: -0.03em; }
+.hero h1 { max-width: 860px; font: 500 clamp(30px, 3.6vw, 52px)/1.1 var(--font-display); letter-spacing: -0.02em; text-wrap: balance; }
 .hero-sub { max-width: 520px; margin-top: 20px; font-size: 17px; line-height: 1.5; color: var(--color-ink-2); }
 .hero-cta { margin-top: 32px; display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 10px; background: var(--color-pri); color: #fff; font-weight: 500; font-size: 15px; }
 .hero-cta:hover { background: #3451d6; }

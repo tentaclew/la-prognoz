@@ -72,7 +72,7 @@ export default function AppLayout() {
         <div className="relative mt-2">
           <button onClick={() => setMenu(!menu)} aria-expanded={menu} className="flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left hover:bg-nav-2/60">
             <span className="grid size-8 place-items-center rounded-full bg-[#2C3866] text-xs text-white">{me.initials}</span>
-            <span className="min-w-0 flex-1 leading-tight"><span className="block truncate text-[13px] text-white">{me.person}</span><span className="text-xs text-nav-text">{me.label}</span></span>
+            <span className="min-w-0 flex-1 leading-tight"><span className="block text-[13px] text-white">{me.person}</span><span className="text-xs text-nav-text">{me.label}</span></span>
             <ChevronsUpDown size={14} className="text-nav-text" />
           </button>
           {menu && (

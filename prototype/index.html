@@ -240,14 +240,14 @@ tr.sel td{background:var(--priL)}
  <div class="row grow">
   <div class="card grow" style="gap:4px"><div style="margin-bottom:8px"><h3>Журнал мер</h3><div class="cs">Меры, назначенные преподавателем или эдвайзером · ожидаемый эффект рассчитан моделью («что если»)</div></div>
    <table><tr><th>Студент</th><th>Мера</th><th>Ответственный</th><th>Срок</th><th>Статус</th><th>Прогноз: сейчас → с мерами</th><th>Риск FX/F</th></tr>
-   <tr class="sel"><td class="n">Исаева Сабина<div class="small ink3">ИНФ-101</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Ахметова Г.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>53,4 → <b>58,2</b></td><td>95% → <b>69%</b></td></tr>
+   <tr class="sel"><td class="n">Исаева Сабина<div class="small ink3">ИНФ-101</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Турсынбай Н. Ф.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>53,4 → <b>58,2</b></td><td>95% → <b>69%</b></td></tr>
    <tr><td class="n">Омарова Мадина<div class="small ink3">ИНФ-301</div></td><td>Беседа о посещаемости, уведомление</td><td>Эдвайзер группы</td><td>05.12</td><td><span class="st st-work">В работе</span></td><td>52,9 → <b>59,8</b></td><td>93% → <b>40%</b></td></tr>
    <tr><td class="n">Смирнов Ержан<div class="small ink3">ИНФ-301</div></td><td>Индивидуальный график сдачи заданий</td><td>Преподаватель</td><td>06.12</td><td><span class="st st-work">В работе</span></td><td>52,1 → <b>58,0</b></td><td>93% → <b>54%</b></td></tr>
    <tr><td class="n">Оспанов Ерлан<div class="small ink3">ИНФ-102</div></td><td>Консультация по темам РК1</td><td>Преподаватель</td><td>10.12</td><td><span class="st st-new">Назначена</span></td><td>55,2 → <b>60,9</b></td><td>89% → <b>50%</b></td></tr>
    <tr><td class="n">Кузнецова Мадина<div class="small ink3">ИНФ-201</div></td><td>Тренировочные тесты по слабым темам</td><td>Система</td><td>сразу</td><td><span class="st st-done">Выполнена</span></td><td>55,9 → <b>59,0</b></td><td>72% → <b>45%</b></td></tr>
    <tr><td class="n">Омарова Алия<div class="small ink3">ИНФ-101</div></td><td>Беседа о посещаемости, уведомление</td><td>Эдвайзер группы</td><td>04.12</td><td><span class="st st-done">Выполнена</span></td><td>60,1 → <b>65,7</b></td><td>69% → <b>24%</b></td></tr>
    <tr><td class="n">Жумабекова Камила<div class="small ink3">ИНФ-102</div></td><td>Индивидуальный график сдачи заданий</td><td>Преподаватель</td><td>06.12</td><td><span class="st st-work">В работе</span></td><td>58,4 → <b>63,2</b></td><td>61% → <b>26%</b></td></tr>
-   <tr><td class="n">Нурланов Руслан<div class="small ink3">ИНФ-102</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Ахметова Г.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>50,1 → <b>56,2</b></td><td>99% → <b>85%</b></td></tr></table>
+   <tr><td class="n">Нурланов Руслан<div class="small ink3">ИНФ-102</div></td><td>Встреча с эдвайзером, план поддержки</td><td>Турсынбай Н. Ф.</td><td>03.12</td><td><span class="st st-new">Назначена</span></td><td>50,1 → <b>56,2</b></td><td>99% → <b>85%</b></td></tr></table>
    <div class="small ink3" style="margin-top:10px">«С мерами» — прогноз модели при посещаемости ≥ 90%, сдаче заданий в срок ≥ 90% и ≥ 10 ч в LMS. Статусы в журнале — пример заполнения.</div></div>
   <div style="width:400px;display:flex;flex-direction:column;gap:16px">
    <div class="card"><div><h3>Сигналы по правилам</h3><div class="cs">Сколько раз сработало правило · 150 студентов</div></div>
@@ -383,7 +383,7 @@ document.querySelectorAll('section.screen').forEach(s=>{const a=s.dataset.active
 `<div class="logo"><div class="mark">LA</div><div><b>LA·Прогноз</b><small>Learning Analytics</small></div></div><div class="sec">МЕНЮ</div>`+
 NAV.map(([n,h,ic])=>`<a class="nav${n===a?' on':''}" href="${h}"><svg viewBox="0 0 24 24">${ic}</svg>${n}</a>`).join('')+
 `<div class="spacer"></div><div class="sem"><b>Осенний семестр 2026</b><span>Неделя 8 из 15 · после РК1</span><div class="bar"><i></i></div></div>
-<div class="user"><div class="ava">ГА</div><div><b>Ахметова Гульнара</b><span>Преподаватель · эдвайзер</span></div></div>`;});
+<div class="user"><div class="ava">ТН</div><div><b>Турсынбай Нургуль Файзуллаевна</b><span>Преподаватель · эдвайзер</span></div></div>`;});
 </script>
 </body>
 </html>
