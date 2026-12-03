@@ -176,7 +176,7 @@ export default function Landing() {
       <header className="l-header">
         <Link to="/" className="l-brand"><span className="l-mark">LA</span>LA·Прогноз</Link>
         <nav className="l-nav" aria-label="Разделы">
-          <a href="#how">Как это работает</a><a href="#ethics">Данные и этика</a>
+          <a href="#how">Как это работает</a><a href="#journal">Журнал</a><a href="#ethics">Данные и этика</a>
         </nav>
         <Link to="/app" className="l-cta">Открыть дашборд</Link>
       </header>
@@ -238,6 +238,12 @@ export default function Landing() {
             <article><span className="q">Прогноз</span><h3>Что будет</h3><p className="ex"><b>{num(sab.forecast)} · {letter(sab.forecast)}</b>итоговый прогноз и риск FX/F {pct(sab.risk)}</p></article>
             <article><span className="q">Решение</span><h3>Что делать</h3><p className="ex"><b>{num(sab.wf)}</b>прогноз, если посещать занятия, сдавать задания вовремя и заниматься в LMS</p></article>
           </div>
+        </section>
+
+        <section id="journal" className="how journal">
+          <h2>Электронный журнал внутри системы</h2>
+          <p>В систему встроен электронный журнал. Оценки, посещаемость и выполнение лабораторных сохраняются при вводе. На их основе автоматически обновляются показатели и прогноз учебных достижений студентов.</p>
+          <Link to="/app/journal" className="hero-cta">Открыть журнал</Link>
         </section>
 
         <section id="ethics" className="how ethics">

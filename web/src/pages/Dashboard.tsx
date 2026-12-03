@@ -3,9 +3,11 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ReferenceLine } from 'recharts'
 import { ChevronDown } from 'lucide-react'
 import clsx from 'clsx'
-import { data, students, num, pct, weeklyMean, mainSignal, letter, type Student, type Level } from '../lib/data'
+import { data, num, pct, weeklyMean, mainSignal, letter, type Student, type Level } from '../lib/data'
 import { Card, Kpi, RiskBadge, Button, PageHead, rowProps, downloadCsv } from '../components/ui'
 import { ChartTip } from '../components/ChartTip'
+import { liveStudents } from '../lib/journal'
+import { useLiveVersion } from '../lib/sync'
 
 const RISK_FILL: Record<Level, string> = { 'Высокий': '#D93D42', 'Средний': '#E3A008', 'Низкий': '#1F9D63' }
 
@@ -59,8 +61,10 @@ function ForecastField({ list }: { list: Student[] }) {
 
 export default function Dashboard() {
   const nav = useNavigate()
+  const v = useLiveVersion()
+  const students = useMemo(() => liveStudents(), [v])
   const [group, setGroup] = useState('all')
-  const list = useMemo(() => group === 'all' ? students : students.filter(s => s.group === group), [group])
+  const list = useMemo(() => group === 'all' ? students : students.filter(s => s.group === group), [group, students])
   const cnt = (l: Level) => list.filter(s => s.level === l).length
   const high = list.filter(s => s.level === 'Высокий')
   const mean = list.reduce((a, s) => a + s.forecast, 0) / list.length

@@ -14,6 +14,7 @@ import CheckIn from './pages/CheckIn'
 import Alerts from './pages/Alerts'
 import Analytics from './pages/Analytics'
 import Report from './pages/Report'
+import Journal from './pages/Journal'
 
 // HashRouter: прототип открывается с любого статического хостинга без настройки сервера
 export default function App() {
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="alerts" element={<Alerts />} />
           <Route path="analytics" element={<Analytics />} />
           <Route path="report" element={<Report />} />
+          <Route path="journal" element={<Journal />} />
         </Route>
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

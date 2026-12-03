@@ -4,7 +4,8 @@ import QRCode from 'qrcode'
 import { ChevronDown, ExternalLink, QrCode, Square } from 'lucide-react'
 import clsx from 'clsx'
 import { data, students, num, pct } from '../lib/data'
-import { forecastStudent } from '../lib/model'
+import { live } from '../lib/journal'
+import { useLiveVersion } from '../lib/sync'
 import { journal, lessonDates, hasLessonToday, fmtDate, fmtDay, TODAY, FORECAST_DATE, startSession, closeSession, sessionFor, getCheckins, codeAt, checkIn, setManual, resetAttendance, WINDOW_MS, type Mark, type Session } from '../lib/attendance'
 import { Card, Kpi, Button, PageHead, RiskBadge, downloadCsv } from '../components/ui'
 
@@ -70,7 +71,7 @@ function QrPanel({ session, group }: { session: Session; group: string }) {
 
 export default function Attendance() {
   const nav = useNavigate()
-  useStorageRefresh(); useTick(1000)
+  useStorageRefresh(); useTick(1000); useLiveVersion()
   const [group, setGroup] = useState('ИНФ-101')
   const list = useMemo(() => students.filter(s => s.group === group), [group])
   const discs = list[0].disc.map(d => d.name)
@@ -81,8 +82,7 @@ export default function Attendance() {
   const rows = list.map(s => {
     const j = journal(s, k)
     // прогноз с посещаемостью из живого журнала по этой дисциплине
-    const recs = s.disc.map((d, i) => ({ rk1: d.rk1, att: i === k ? j.pct : d.att, tasks: d.tasks, lms: d.lms, quiz: d.quiz, gpa: s.gpa, ent: s.ent, firstYear: s.course === 1 }))
-    const f = forecastStudent(recs)
+    const f = live(s) // сохранённый прогноз + сдвиг от журнала и отметок по QR
     return { s, j, f }
   })
   const avg = rows.reduce((a, r) => a + r.j.pct, 0) / rows.length
@@ -155,7 +155,7 @@ export default function Attendance() {
               </tbody>
             </table>
           </div>
-          <p className="text-xs text-ink-3">«В прогнозе» — посещаемость из выгрузки {FORECAST_DATE}. «Риск сейчас» пересчитан моделью с посещаемостью из журнала{changed ? ` — уровень изменился у ${changed} студентов` : ''}</p>
+          <p className="text-xs text-ink-3">«В прогнозе» — посещаемость из выгрузки {FORECAST_DATE}. «Риск сейчас» — прогноз, пересчитанный по изменениям журнала и отметкам по QR{changed ? ` — уровень изменился у ${changed} студентов` : ''}</p>
         </Card>
 
       </div>

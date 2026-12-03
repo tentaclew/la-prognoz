@@ -7,6 +7,8 @@ import { byId, num, pct, letter, data } from '../lib/data'
 import { forecastStudent } from '../lib/model'
 import { useStore, type NoteKind } from '../lib/store'
 import { journal, fmtDate } from '../lib/attendance'
+import { liveStudents } from '../lib/journal'
+import { useLiveVersion } from '../lib/sync'
 import { gpa as calcGpa, gradeOf, CREDITS, CREDITS_PER_SEMESTER_PREV, cumulative } from '../lib/gpa'
 import { Card, Kpi, RiskBadge, Button, PageHead } from '../components/ui'
 import { ChartTip } from '../components/ChartTip'
@@ -24,7 +26,8 @@ function Slider({ label, value, min, max, step = 1, unit, onChange, current }: {
 export default function StudentCard() {
   const { id = 'S004' } = useParams()
   const nav = useNavigate()
-  const s = byId(id)
+  const v = useLiveVersion()
+  const s = useMemo(() => liveStudents().find(x => x.id === id) ?? byId(id), [id, v])
   const { assigned, assign, notes, addNote, removeNote } = useStore()
   const [noteKind, setNoteKind] = useState<NoteKind>('Беседа')
   const [noteText, setNoteText] = useState('')

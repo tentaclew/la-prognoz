@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { NavLink, Outlet, Link, useLocation, useNavigate } from 'react-router-dom'
-import { LayoutDashboard, Users, ListChecks, Upload, Gauge, Smartphone, CalendarCheck, Calculator, Bell, PieChart, FileText, Search, ChevronsUpDown } from 'lucide-react'
+import { LayoutDashboard, Users, ListChecks, Upload, Gauge, Smartphone, CalendarCheck, Calculator, Bell, PieChart, FileText, Search, ChevronsUpDown, NotebookPen } from 'lucide-react'
 import clsx from 'clsx'
 import { data, students } from '../lib/data'
 import { useStore, ROLES, type Role } from '../lib/store'
@@ -23,6 +23,7 @@ export default function AppLayout() {
 
   const TEACH = [
     { to: '/app', label: 'Дашборд', icon: LayoutDashboard, end: true, count: null as number | null },
+    { to: '/app/journal', label: 'Электронный журнал', icon: NotebookPen, count: null },
     { to: '/app/students', label: 'Студенты', icon: Users, count: data.n },
     { to: '/app/attendance', label: 'Посещаемость', icon: CalendarCheck, count: null },
     { to: '/app/gpa', label: 'GPA и калькулятор', icon: Calculator, count: null },

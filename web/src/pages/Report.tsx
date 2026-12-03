@@ -1,14 +1,18 @@
 import { useState } from 'react'
 import { ChevronDown, Printer } from 'lucide-react'
-import { data, students, num, pct, letter, mainSignal } from '../lib/data'
+import { data, num, pct, letter, mainSignal } from '../lib/data'
 import { journal, FORECAST_DATE, TODAY } from '../lib/attendance'
 import { gpa, CREDITS } from '../lib/gpa'
 import { useStore, ROLES } from '../lib/store'
 import { Button } from '../components/ui'
+import { liveStudents } from '../lib/journal'
+import { useLiveVersion } from '../lib/sync'
 
 /** Отчёт по группе для деканата: одна страница A4, печатается или сохраняется в PDF из браузера */
 export default function Report() {
   const { assigned, role } = useStore()
+  useLiveVersion()
+  const students = liveStudents()
   const [group, setGroup] = useState('ИНФ-101')
   const list = students.filter(s => s.group === group).sort((a, b) => b.risk - a.risk)
   const g = data.groups.find(x => x.group === group)!

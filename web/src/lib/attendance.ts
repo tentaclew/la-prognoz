@@ -56,7 +56,32 @@ const read = <T,>(key: string, d: T): T => { try { const v = localStorage.getIte
 const write = (key: string, v: unknown) => { try { localStorage.setItem(key, JSON.stringify(v)) } catch { /* без сохранения */ } }
 
 export const getSessions = () => read<Session[]>(LS_SESSIONS, [])
-export const getCheckins = () => read<Record<string, CheckIn[]>>(LS_CHECKINS, {})
+
+// ---------- правки электронного журнала (ячейка = студент × занятие) ----------
+export type Lab = 'done' | 'late' | 'none'
+export interface Edit { att?: Mark; grade?: number | null; lab?: Lab; at?: number; by?: string }
+const LS_EDITS = 'la.journal'
+export const editKey = (group: string, k: number, i: number, id: string) => `${group}|${k}|${i}|${id}`
+let editsRaw: string | null = null, editsObj: Record<string, Edit> = {}
+/** Правки журнала; разбор JSON кэшируется, пока строка в хранилище не изменилась */
+export const getEdits = () => {
+  let raw: string | null = null
+  try { raw = localStorage.getItem(LS_EDITS) } catch { /* нет хранилища */ }
+  if (raw !== editsRaw) { editsRaw = raw; try { editsObj = raw ? JSON.parse(raw) : {} } catch { editsObj = {} } }
+  return editsObj
+}
+export function putEdit(key: string, patch: Edit) {
+  const all = { ...getEdits() }; all[key] = { ...all[key], ...patch, at: Date.now() }
+  write(LS_EDITS, all); return all[key]
+}
+export const replaceEdits = (all: Record<string, Edit>) => write(LS_EDITS, all)
+let ciRaw: string | null = null, ciObj: Record<string, CheckIn[]> = {}
+export const getCheckins = () => {
+  let raw: string | null = null
+  try { raw = localStorage.getItem(LS_CHECKINS) } catch { /* нет хранилища */ }
+  if (raw !== ciRaw) { ciRaw = raw; try { ciObj = raw ? JSON.parse(raw) : {} } catch { ciObj = {} } }
+  return ciObj
+}
 export const sessionFor = (group: string, k: number) => getSessions().find(s => s.group === group && s.k === k && s.date === iso(TODAY))
 
 export function startSession(group: string, k: number, discipline: string): Session {
@@ -106,12 +131,15 @@ export function resetAttendance() { write(LS_SESSIONS, []); write(LS_CHECKINS, {
 export function journal(s: Student, k: number) {
   const dates = lessonDates(k)
   const marks = baseJournal(s, k)
-  const rows = dates.map((d, i) => ({ date: d, mark: marks[i], live: false }))
+  const edits = getEdits()
+  const rows = dates.map((d, i) => ({ date: d, mark: (edits[editKey(s.group, k, i, s.id)]?.att ?? marks[i]) as Mark, live: false }))
   const sess = sessionFor(s.group, k)
-  if (sess) {
-    const c = (getCheckins()[sess.id] ?? []).find(x => x.id === s.id)
-    // пока занятие идёт, тот, кто ещё не отсканировал, — «ожидается» и в процент не входит
-    rows.push({ date: TODAY, mark: c ? (c.late ? 'late' : 'present') : sess.closed ? 'absent' : 'pending', live: true })
+  const todayEdit = edits[editKey(s.group, k, dates.length, s.id)]?.att
+  if (sess || todayEdit) {
+    const c = sess ? (getCheckins()[sess.id] ?? []).find(x => x.id === s.id) : undefined
+    // пока занятие идёт, тот, кто ещё не отсканировал, — «ожидается» и в процент не входит; отметка в журнале важнее
+    const qr: Mark = c ? (c.late ? 'late' : 'present') : sess && !sess.closed ? 'pending' : 'absent'
+    rows.push({ date: TODAY, mark: todayEdit ?? qr, live: true })
   }
   const counted = rows.filter(r => r.mark !== 'pending')
   const attended = counted.filter(r => r.mark === 'present' || r.mark === 'late').length

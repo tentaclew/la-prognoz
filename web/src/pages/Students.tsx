@@ -2,8 +2,10 @@ import { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Search, ChevronDown, ArrowDown, ArrowUp } from 'lucide-react'
 import clsx from 'clsx'
-import { data, students, num, pct, letter, mainSignal, type Level, type Student } from '../lib/data'
+import { data, num, pct, letter, mainSignal, type Level, type Student } from '../lib/data'
 import { RiskBadge, Button, PageHead, rowProps, downloadCsv } from '../components/ui'
+import { liveStudents } from '../lib/journal'
+import { useLiveVersion } from '../lib/sync'
 
 type SortKey = 'risk' | 'forecast' | 'rk1' | 'att' | 'tasks' | 'name'
 const PAGE = 12
@@ -22,6 +24,8 @@ function Select({ value, onChange, options, label }: { value: string; onChange: 
 
 export default function Students() {
   const nav = useNavigate()
+  const v = useLiveVersion()
+  const students = useMemo(() => liveStudents(), [v])
   const [q, setQ] = useState('')
   const [group, setGroup] = useState('all')
   const [course, setCourse] = useState('all')
@@ -39,7 +43,7 @@ export default function Students() {
       const av = a[k] as number | string, bv = b[k] as number | string
       return (typeof av === 'string' ? av.localeCompare(bv as string, 'ru') : (av as number) - (bv as number)) * sort.dir
     })
-  }, [q, group, course, level, sort])
+  }, [q, group, course, level, sort, students])
 
   const pages = Math.max(1, Math.ceil(rows.length / PAGE))
   const shown = rows.slice(page * PAGE, page * PAGE + PAGE)
