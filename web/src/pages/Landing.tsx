@@ -190,7 +190,7 @@ export default function Landing() {
 
             <div ref={heroRef} className="hero">
               <p className="eyebrow">Learning Analytics · ОП «Информатика»</p>
-              <h1>Прогнозирование учебных достижений будущих педагогов информатики</h1>
+              <h1>Прогнозирование учебных достижений будущих учителей информатики</h1>
               <p className="hero-sub">Система на основе Learning Analytics: для 150 студентов показывает прогноз итоговых оценок и риск FX уже на 8-й неделе и помогает выбрать меры поддержки.</p>
               <Link to="/app" className="hero-cta">Открыть дашборд</Link>
             </div>
